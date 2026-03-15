@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Zaika Garden Restaurant — Forest Green + Gold + Cream */
+    --background: 0.97 0.018 85;
+    --foreground: 0.2 0.04 50;
+
+    --card: 0.99 0.01 85;
+    --card-foreground: 0.2 0.04 50;
+
+    --popover: 0.99 0.01 85;
+    --popover-foreground: 0.2 0.04 50;
+
+    /* Dark forest green */
+    --primary: 0.3 0.1 150;
+    --primary-foreground: 0.97 0.02 85;
+
+    /* Light sage secondary */
+    --secondary: 0.92 0.04 140;
+    --secondary-foreground: 0.25 0.08 148;
+
+    --muted: 0.93 0.015 80;
+    --muted-foreground: 0.55 0.03 70;
+
+    /* Gold accent */
+    --accent: 0.75 0.15 80;
+    --accent-foreground: 0.15 0.04 50;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.03 80;
+    --input: 0.88 0.03 80;
+    --ring: 0.75 0.15 80;
+
+    --chart-1: 0.3 0.1 150;
+    --chart-2: 0.75 0.15 80;
+    --chart-3: 0.55 0.12 140;
+    --chart-4: 0.65 0.18 60;
+    --chart-5: 0.45 0.09 160;
+
+    --sidebar: 0.97 0.018 85;
+    --sidebar-foreground: 0.2 0.04 50;
+    --sidebar-primary: 0.3 0.1 150;
+    --sidebar-primary-foreground: 0.97 0.02 85;
+    --sidebar-accent: 0.92 0.04 140;
+    --sidebar-accent-foreground: 0.25 0.08 148;
+    --sidebar-border: 0.88 0.03 80;
+    --sidebar-ring: 0.75 0.15 80;
+
+    /* Custom restaurant tokens */
+    --forest-green: oklch(0.3 0.1 150);
+    --forest-green-dark: oklch(0.22 0.09 150);
+    --forest-green-light: oklch(0.45 0.1 150);
+    --gold: oklch(0.75 0.15 80);
+    --gold-dark: oklch(0.62 0.16 75);
+    --gold-light: oklch(0.88 0.12 85);
+    --cream: oklch(0.97 0.018 85);
+    --cream-dark: oklch(0.92 0.03 82);
+    --charcoal: oklch(0.2 0.04 50);
+    --warm-white: oklch(0.99 0.01 85);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Figtree', 'General Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: var(--gold);
+  }
+  .text-forest {
+    color: var(--forest-green);
+  }
+  .bg-forest {
+    background-color: var(--forest-green);
+  }
+  .bg-forest-dark {
+    background-color: var(--forest-green-dark);
+  }
+  .bg-gold {
+    background-color: var(--gold);
+  }
+  .border-gold {
+    border-color: var(--gold);
+  }
+  .border-forest {
+    border-color: var(--forest-green);
+  }
+  .shadow-gold {
+    box-shadow: 0 4px 24px 0 oklch(0.75 0.15 80 / 0.3);
+  }
+  .shadow-forest {
+    box-shadow: 0 4px 24px 0 oklch(0.3 0.1 150 / 0.25);
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-in-delay-1 { transition-delay: 0.1s; }
+  .fade-in-delay-2 { transition-delay: 0.2s; }
+  .fade-in-delay-3 { transition-delay: 0.3s; }
+  .fade-in-delay-4 { transition-delay: 0.4s; }
+  .fade-in-delay-5 { transition-delay: 0.5s; }
+  .fade-in-delay-6 { transition-delay: 0.6s; }
+
+  /* Navbar scroll transition */
+  .navbar-transparent {
+    background-color: transparent;
+  }
+  .navbar-solid {
+    background-color: var(--forest-green-dark);
+    box-shadow: 0 2px 20px oklch(0.22 0.09 150 / 0.4);
+  }
+
+  /* Gallery hover */
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-item img {
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.08);
+  }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, oklch(0.22 0.09 150 / 0.75), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  /* Menu card hover */
+  .menu-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px oklch(0.3 0.1 150 / 0.18);
+  }
+
+  /* Section divider */
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--forest-green), var(--gold));
+    margin: 1rem auto;
+    border-radius: 2px;
+  }
+
+  /* Star rating */
+  .star-gold {
+    color: var(--gold);
+  }
+}
